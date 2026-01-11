@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Make an Impact | DonateNow</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    /* Reset & Base Fluidity */
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { 
+      background: #f4f7f6; 
+      font-family: 'Poppins', sans-serif; 
+      display: flex; 
+      justify-content: center; 
+      align-items: center; 
+      min-height: 100vh; 
+      padding: 20px; 
+      color: #1a1a1a;
+    }
+
+    /* Checkout Container */
+    .checkout-box {
+      background: #fff; 
+      width: 100%; 
+      max-width: 500px; 
+      padding: clamp(25px, 5vw, 45px);
+      border-radius: 24px; 
+      box-shadow: 0 20px 60px rgba(0,0,0,0.06);
+      border: 1px solid #eee;
+    }
+
+    .secure-badge { 
+      background: #e8f5e9; 
+      color: #2e7d32; 
+      padding: 6px 14px; 
+      border-radius: 50px; 
+      font-size: 0.7rem; 
+      font-weight: 700; 
+      display: inline-block; 
+      margin-bottom: 20px; 
+      letter-spacing: 0.5px;
+    }
+
+    h2 { 
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.5rem, 4vw, 2rem); 
+      margin-bottom: 8px; 
+      color: #000; 
+    }
+    
+    .subtitle { color: #666; font-size: 0.9rem; margin-bottom: 25px; }
+
+    /* Amount Selection Grid */
+    label { 
+      display: block; 
+      font-size: 0.75rem; 
+      font-weight: 600; 
+      color: #999; 
+      margin-bottom: 10px; 
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .amount-grid { 
+      display: grid; 
+      grid-template-columns: repeat(3, 1fr); 
+      gap: 12px; 
+      margin-bottom: 20px; 
+    }
+
+    .amt-btn {
+      padding: 15px 5px; 
+      border: 2px solid #eee; 
+      border-radius: 12px;
+      cursor: pointer; 
+      font-weight: 600; 
+      transition: 0.2s ease; 
+      text-align: center;
+      font-size: 1rem;
+      background: #fff;
+    }
+
+    .amt-btn:hover { border-color: #b02a37; }
+    .amt-btn.active { 
+      border-color: #b02a37; 
+      background: #fff5f5; 
+      color: #b02a37; 
+    }
+
+    /* Form Elements */
+    select, input {
+      width: 100%; 
+      padding: 14px; 
+      border: 1px solid #eee; 
+      border-radius: 12px;
+      background: #f9f9f9; 
+      font-size: 16px; /* Prevents mobile zoom */
+      font-family: 'Poppins', sans-serif;
+      margin-bottom: 20px;
+      transition: 0.3s;
+    }
+
+    select:focus, input:focus {
+      outline: none;
+      border-color: #b02a37;
+      background: #fff;
+    }
+
+    .btn-final {
+      width: 100%; 
+      padding: 18px; 
+      background: #b02a37; 
+      color: #fff; 
+      border: none;
+      border-radius: 12px; 
+      font-weight: 700; 
+      font-size: 1.1rem; 
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(176, 42, 55, 0.2);
+      transition: 0.3s;
+    }
+
+    .btn-final:hover { 
+      background: #8e212b;
+      transform: translateY(-2px);
+    }
+
+    .footer-note {
+      text-align: center; 
+      font-size: 0.7rem; 
+      color: #aaa; 
+      margin-top: 25px;
+      line-height: 1.4;
+    }
+
+    .back-home {
+      display: block;
+      text-align: center;
+      margin-top: 15px;
+      font-size: 0.8rem;
+      color: #888;
+      text-decoration: none;
+    }
+
+    @media (max-width: 400px) {
+      .amount-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="checkout-box">
+    <div class="secure-badge">🛡️ SECURE ENCRYPTED TRANSACTION</div>
+    <h2>Confirm Your Donation</h2>
+    <p class="subtitle">Your compassion provides immediate relief to those in crisis.</p>
+
+    <form id="donationForm" onsubmit="handleDonation(event)">
+      <label>Select Amount</label>
+      <div class="amount-grid">
+        <div class="amt-btn" onclick="setAmt(this, 10)">$10</div>
+        <div class="amt-btn active" onclick="setAmt(this, 50)">$50</div>
+        <div class="amt-btn" onclick="setAmt(this, 100)">$100</div>
+      </div>
+
+      <label>Or Custom Amount ($)</label>
+      <input type="number" id="custom-amt" placeholder="Enter amount">
+
+      <label>Designate Your Impact</label>
+      <select id="cause-select" required>
+        <option value="general">Where needed most</option>
+        <option value="orphans">Orphan Support & Education</option>
+        <option value="elders">Care for Abandoned Elders</option>
+        <option value="disaster">Emergency Disaster Relief</option>
+      </select>
+
+      <label>Donor Information</label>
+      <input type="text" id="donor-name" placeholder="Full Name" required>
+      <input type="email" placeholder="Email Address" required>
+
+      <label>Payment Details</label>
+      <input type="text" placeholder="Card Number (0000 0000 0000 0000)" required>
+
+      <button type="submit" class="btn-final">Process Secure Donation</button>
+    </form>
+
+    <a href="index.html" class="back-home">← Return to Home</a>
+    
+    <p class="footer-note">
+      DonateNow is a registered 501(c)(3) nonprofit. <br>
+      Your contribution is tax-deductible.
+    </p>
+  </div>
+
+  <script>
+    // Set active amount and sync with custom input
+    function setAmt(el, val) {
+      document.querySelectorAll('.amt-btn').forEach(btn => btn.classList.remove('active'));
+      el.classList.add('active');
+      document.getElementById('custom-amt').value = val;
+    }
+
+    // Capture URL parameters (if any) to auto-select cause
+    window.onload = function() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const cause = urlParams.get('cause');
+      if (cause) {
+        document.getElementById('cause-select').value = cause;
+      }
+    };
+
+    // Form logic
+    function handleDonation(e) {
+      e.preventDefault();
+      const name = document.getElementById('donor-name').value;
+      const amt = document.getElementById('custom-amt').value || "50";
+      
+      localStorage.setItem('donorName', name);
+      localStorage.setItem('amount', '$' + amt);
+      
+      window.location.href = 'thankyou.html';
+    }
+  </script>
+</body>
+</html>
